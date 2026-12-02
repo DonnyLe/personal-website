@@ -2,6 +2,8 @@ import Image from "next/image";
 
 import { ExperienceLink } from "@/components/park/ExperienceLink";
 import { ParkControls } from "@/components/park/ParkControls";
+import { ParkStage } from "@/components/park/ParkStage";
+import { ScrollCue } from "@/components/park/ScrollCue";
 import { FrameCounter } from "@/components/ui/FrameCounter";
 import { site } from "@/content/site";
 
@@ -10,10 +12,13 @@ export default function ParkPage() {
   return (
     <main className="park" id="hero">
       <ExperienceLink variant="skip" />
-      <div className="scene" aria-hidden="true">
+      <noscript>
+        <style>{".aperture{display:none}"}</style>
+      </noscript>
+      <ParkStage>
         <Image className="scene-day" src={day.image} alt="" fill priority sizes="100vw" />
         <Image className="scene-night" src={night.image} alt="" fill loading="eager" sizes="100vw" />
-      </div>
+      </ParkStage>
       <div className="park-header">
         <FrameCounter view="hero" />
       </div>
@@ -23,6 +28,7 @@ export default function ParkPage() {
         <p>{site.tagline}</p>
         <ExperienceLink />
       </div>
+      <ScrollCue />
       <footer className="park-caption">
         <svg
           aria-hidden="true"
