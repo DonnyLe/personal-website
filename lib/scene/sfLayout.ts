@@ -255,3 +255,6 @@ export const footbridge = { from: [1372, 996] as const, to: [1540, 1060] as cons
 
 export const missionHigh = { px: 365, top: 670, distance: 1000 };
 export const basilica = { px: 286, top: 718, distance: 1150 };
+
+/** Golden hour: the sun is low in the west, behind and left of the camera. */
+export const sunDirection: [x: number, y: number, z: number] = [-0.88, 0.17, 0.44];

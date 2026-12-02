@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 
 import { CameraRig } from "@/components/scene/CameraRig";
+import { PostEffects } from "@/components/scene/PostEffects";
 import { DoloresPark } from "@/components/scene/sf/DoloresPark";
 import { HERO_FOV } from "@/lib/scene/heroFrame";
 
@@ -52,11 +53,12 @@ export function ParkCanvas({
       dpr={[1, 1.5]}
       frameloop={active ? "always" : "never"}
       camera={{ fov: HERO_FOV, near: 2, far: 60000, position: [0, 0, 0] }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
+      gl={{ antialias: false, powerPreference: "high-performance" }}
       aria-hidden
     >
       <CameraRig animate={animate} />
       <DoloresPark animate={animate} />
+      <PostEffects />
       <ReadyProbe onStage={onStage} />
     </Canvas>
   );

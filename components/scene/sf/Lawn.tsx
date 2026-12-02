@@ -5,7 +5,7 @@ import { grassBlade, type Instance, instanced } from "@/lib/scene/geometry";
 import { lawnFarV, lawnPoint, lawnPointUV, STREET_DISTANCE, STREET_Y, T_H } from "@/lib/scene/heroFrame";
 import { fbm } from "@/lib/scene/noise";
 import { between, seeded } from "@/lib/scene/random";
-import { pathPoints } from "@/lib/scene/sfLayout";
+import { pathPoints, sunDirection } from "@/lib/scene/sfLayout";
 import { sfPalette } from "@/lib/scene/sfPalette";
 import { toonMaterial } from "@/lib/scene/toonMaterial";
 
@@ -58,7 +58,22 @@ function buildTerrain() {
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  paintSlopeLight(geometry);
   return geometry;
+}
+
+// The low sun barely changes the toon bands across gentle swells, so slope light is painted into the
+// vertex colours: faces turned toward the sun lighten, faces turned away sink into cool shade.
+function paintSlopeLight(geometry: THREE.BufferGeometry) {
+  const sun = new THREE.Vector3(...sunDirection).setY(0.45).normalize();
+  const normals = geometry.getAttribute("normal");
+  const colors = geometry.getAttribute("color");
+  const normal = new THREE.Vector3();
+  for (let i = 0; i < normals.count; i++) {
+    normal.fromBufferAttribute(normals, i);
+    const light = THREE.MathUtils.clamp(1 + (normal.dot(sun) - sun.y) * 2.6, 0.72, 1.3);
+    colors.setXYZ(i, colors.getX(i) * light, colors.getY(i) * light, colors.getZ(i) * light * 0.97);
+  }
 }
 
 // Blades are scattered evenly in screen space, so the lawn reads as uniformly textured on screen.
@@ -68,24 +83,25 @@ function buildGrass() {
   const scatter = (count: number, vRange: [number, number], heightRange: [number, number]) => {
     for (let i = 0; i < count; i++) {
       const u = between(random, -U_RANGE, U_RANGE);
-      const v = between(random, ...vRange);
+      // Denser toward the camera, thinning out so the blades blend into the painted terrain.
+      const v = vRange[0] + (vRange[1] - vRange[0]) * random() ** 1.8;
       const [x, y, z] = lawnPointUV(u, v);
       const height = between(random, ...heightRange);
-      const shade = between(random, 0.82, 1.12);
-      const warm = random() < 0.12 ? 1.08 : 1;
+      const shade = between(random, 0.92, 1.06);
+      const warm = random() < 0.1 ? 1.05 : 1;
       blades.push({
         position: [x, y - 0.02, z],
         rotation: [between(random, -0.15, 0.15), random() * Math.PI * 2, between(random, -0.2, 0.2)],
-        scale: [between(random, 0.8, 1.5), height, 1],
+        scale: [between(random, 0.5, 0.9), height, 1],
         color: new THREE.Color(shade * warm, shade, shade * (warm > 1 ? 0.88 : 1)),
       });
     }
   };
-  scatter(52000, [NEAR_V, -0.62], [0.18, 0.38]);
-  scatter(16000, [-0.62, -0.465], [0.28, 0.55]);
+  // Mown lawn: only the nearest rows show blades; further back the painted terrain carries the texture.
+  scatter(60000, [NEAR_V, -0.6], [0.06, 0.12]);
   return instanced(
-    grassBlade(sfPalette.grass.shadow, sfPalette.grass.tip),
-    toonMaterial({ vertexColors: true, side: THREE.DoubleSide, wind: 0.14, sheen: true, rim: 0.12 }),
+    grassBlade(sfPalette.grass.light, sfPalette.grass.tip),
+    toonMaterial({ vertexColors: true, side: THREE.DoubleSide, wind: 0.14, sheen: true, rim: 0 }),
     blades,
   );
 }
@@ -147,7 +163,7 @@ export function Lawn() {
     result.add(
       new THREE.Mesh(
         buildTerrain(),
-        toonMaterial({ vertexColors: true, brush: 0.22, brushScale: 0.4, sheen: true, rim: 0.08 }),
+        toonMaterial({ vertexColors: true, brush: 0.3, brushScale: 1.4, sheen: true, rim: 0.08 }),
       ),
     );
     result.add(buildGrass());

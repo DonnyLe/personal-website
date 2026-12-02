@@ -24,12 +24,12 @@ export function Trees() {
       const [x, y, z] = lawnPoint(tree.px, tree.py);
       const radius = tree.spread / 2;
       trunks.push({ position: [x, y, z], scale: [radius * 0.06, tree.height * 0.55, radius * 0.06] });
-      const count = 9 + Math.round(tree.spread / 4);
+      const count = 16 + Math.round(tree.spread / 2);
       for (let i = 0; i < count; i++) {
         const angle = random() * Math.PI * 2;
-        const reach = Math.sqrt(random()) * radius * 0.65;
-        const height = between(random, 0.5, 0.92);
-        const size = radius * between(random, 0.36, 0.55) * (1.1 - height * 0.3);
+        const reach = Math.sqrt(random()) * radius * 0.78;
+        const height = between(random, 0.45, 0.95);
+        const size = radius * between(random, 0.26, 0.42) * (1.1 - height * 0.3);
         const tone = Math.min(foliage.length - 1, Math.floor(height * foliage.length + random() * 1.2));
         blobs[i % VARIANTS].push({
           position: [x + Math.cos(angle) * reach, y + tree.height * height, z + Math.sin(angle) * reach],
@@ -44,7 +44,7 @@ export function Trees() {
     const result = new THREE.Group();
     const trunk = new THREE.CylinderGeometry(0.7, 1, 1, 8).translate(0, 0.5, 0);
     result.add(instanced(trunk, toonMaterial({ color: sfPalette.trunk, brush: 0.3, brushScale: 2 }), trunks));
-    const material = toonMaterial({ rim: 0.4, brush: 0.18, brushScale: 0.7, wind: 0.03 });
+    const material = toonMaterial({ rim: 0.15, brush: 0.3, brushScale: 0.9, wind: 0.03 });
     blobs.forEach((items, i) => result.add(instanced(leafBlob(100 + i), material, items)));
     result.add(shadowBlobs(shadows, 0.38));
     return result;

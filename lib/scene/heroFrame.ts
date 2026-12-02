@@ -60,10 +60,14 @@ export function lawnDistanceAtV(v: number): number {
 
 export const lawnDistance = (py: number) => lawnDistanceAtV(photoV(py));
 
-/** Gentle undulation in the mid-park; flat near the camera and at the street so things sit level. */
+/**
+ * Undulation: soft swells on the near slope (the photo's rolling light and shade) and larger ones in the
+ * mid-park; flat at the street so things sit level.
+ */
 function lawnBump(x: number, distance: number) {
-  const amount = smoothstep(150, 420, distance) * (1 - smoothstep(520, 590, distance));
-  return (fbm(x * 0.025, distance * 0.025) - 0.5) * 2.4 * amount;
+  const near = (1 - smoothstep(110, 140, distance)) * (fbm(x * 0.06 + 11, distance * 0.09) - 0.5) * 0.8;
+  const mid = smoothstep(150, 420, distance) * (1 - smoothstep(520, 590, distance));
+  return near + (fbm(x * 0.025, distance * 0.025) - 0.5) * 2.4 * mid;
 }
 
 /** Lawn surface point for normalized screen coordinates (u across, v up). */

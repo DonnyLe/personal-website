@@ -1,7 +1,15 @@
 import * as THREE from "three";
 
-/** Shared by every scene material; advanced once per frame (and frozen for reduced motion). */
-export const sceneUniforms = { uTime: { value: 0 } };
+/**
+ * Shared by every scene material. uTime advances once per frame (frozen for reduced motion). Direct sun
+ * fades in with distance from uNearSun to full over uSunReach (metres), so a scene can sit in shade while
+ * the far city still catches the low sun.
+ */
+export const sceneUniforms = {
+  uTime: { value: 0 },
+  uNearSun: { value: 1 },
+  uSunReach: { value: new THREE.Vector2(0, 1) },
+};
 
 export type FacadeStyle = {
   /** Window bay width and floor height, in metres. */
@@ -133,6 +141,8 @@ const VERTEX_WORLD = /* glsl */ `
 
 const FRAGMENT_HEADER = /* glsl */ `
 uniform float uTime;
+uniform float uNearSun;
+uniform vec2 uSunReach;
 uniform float uRim;
 uniform vec3 uRimColor;
 uniform float uBrush;
@@ -184,6 +194,10 @@ const FRAGMENT_COLOR = /* glsl */ `
 #endif
 `;
 
+const FRAGMENT_SUN_REACH = /* glsl */ `
+reflectedLight.directDiffuse *= mix(uNearSun, 1.0, smoothstep(uSunReach.x, uSunReach.y, length(vToonWorld - cameraPosition)));
+`;
+
 const FRAGMENT_RIM = /* glsl */ `
 {
   float facing = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
@@ -211,7 +225,7 @@ export function toonMaterial(options: ToonOptions = {}) {
 
   const facade = options.facade;
   const uniforms = {
-    uTime: sceneUniforms.uTime,
+    ...sceneUniforms,
     uWind: { value: options.wind ?? 0 },
     uRim: { value: options.rim ?? 0.3 },
     uRimColor: { value: new THREE.Color(options.rimColor ?? "#fff4d8") },
@@ -234,6 +248,7 @@ export function toonMaterial(options: ToonOptions = {}) {
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", "#include <common>\n" + FRAGMENT_HEADER)
       .replace("#include <color_fragment>", "#include <color_fragment>\n" + FRAGMENT_COLOR)
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + FRAGMENT_SUN_REACH)
       .replace("#include <opaque_fragment>", FRAGMENT_RIM + "\n#include <opaque_fragment>");
   };
   material.customProgramCacheKey = () => "toon:" + Object.keys(defines).sort().join(",");
