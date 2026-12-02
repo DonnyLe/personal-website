@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "palette": "node scripts/checkPalette.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run palette"
   },
   "dependencies": {
     "next": "15.5.27",
@@ -15,11 +21,17 @@
     "zustand": "5.0.15"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
     "@types/node": "22",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.1.9",
     "autoprefixer": "10.4.20",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.28",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-unicorn": "64.0.0",
     "postcss": "8.5.33",
+    "prettier": "3.10.1",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3"
   },

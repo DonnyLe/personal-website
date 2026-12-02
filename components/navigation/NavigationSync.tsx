@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useNavigation } from "@/lib/navigation";
+import { useEffect, useRef } from "react";
+
+import { useNavigation } from "@/state/navigation";
 
 /** Keeps the view-state machine in step with the URL, Back/Forward, and Esc. */
 export function NavigationSync() {
@@ -12,7 +13,7 @@ export function NavigationSync() {
 
   useEffect(() => {
     useNavigation.setState({
-      navigate: href => router.replace(href),
+      navigate: (href) => router.replace(href),
       city: document.documentElement.dataset.city === "night" ? "night" : "day",
     });
   }, [router]);
@@ -23,7 +24,10 @@ export function NavigationSync() {
     loaded.current = true;
     // Next restores the route on popstate. Wait a frame so its DOM commits first.
     let id = 0;
-    const restore = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => sync("pop")); };
+    const restore = () => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(() => sync("pop"));
+    };
     window.addEventListener("popstate", restore);
     window.addEventListener("pageshow", restore);
     return () => {

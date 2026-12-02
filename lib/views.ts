@@ -1,8 +1,17 @@
 // The view graph. Pure data, safe to import from server components.
 
 export const PARK_VIEWS = [
-  "hero", "blanket", "notebook", "photos", "passport", "book",
-  "film", "tennis", "cube", "music", "contact",
+  "hero",
+  "blanket",
+  "notebook",
+  "photos",
+  "passport",
+  "book",
+  "film",
+  "tennis",
+  "cube",
+  "music",
+  "contact",
 ] as const;
 
 export type ParkView = (typeof PARK_VIEWS)[number];
@@ -11,8 +20,18 @@ export type City = "day" | "night";
 
 /** Stable frame numbers shown in the upper-left counter. */
 export const frames: Record<View, string> = {
-  hero: "01", blanket: "02", notebook: "03", photos: "04", passport: "05", book: "06",
-  film: "07", tennis: "08", cube: "09", music: "10", contact: "11", work: "12",
+  hero: "01",
+  blanket: "02",
+  notebook: "03",
+  photos: "04",
+  passport: "05",
+  book: "06",
+  film: "07",
+  tennis: "08",
+  cube: "09",
+  music: "10",
+  contact: "11",
+  work: "12",
 };
 
 /**
