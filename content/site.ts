@@ -9,10 +9,7 @@
 // style so you can see what still needs writing. Replace it with a plain string.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const MARK = "\u2063"; // invisible marker so placeholders can be styled
-export const placeholder = (hint: string) => MARK + hint;
-export const isPlaceholder = (text: string | null | undefined) => !!text?.startsWith(MARK);
-export const unmark = (text: string) => text.replace(MARK, "");
+import { placeholder } from "@/lib/placeholder";
 
 export type Job = {
   company: string;
@@ -44,7 +41,8 @@ export const site = {
 
   about: placeholder("A concise introduction: what you build, what you care about, and what you’re looking for next."), // PLACEHOLDER
 
-  education: { // PLACEHOLDER
+  education: {
+    // PLACEHOLDER
     school: placeholder("School"),
     degree: placeholder("Degree · concentration"),
     detail: placeholder("Minor · graduation date"),
@@ -53,40 +51,84 @@ export const site = {
   /** Shown in the open notebook on the blanket. */
   notebook: {
     greeting: "Hi, I’m Donny.",
-    body:
-      "Hi, I’m Donny. I study computer science at Northeastern. At Notability, I worked on the live cursors you see when someone else is editing a note. I love that a tiny detail on screen can have a whole system behind it. Outside of work, I usually have a camera or a Rubik’s cube somewhere in my bag. My best solve is seven seconds.",
+    body: "Hi, I’m Donny. I study computer science at Northeastern. At Notability, I worked on the live cursors you see when someone else is editing a note. I love that a tiny detail on screen can have a whole system behind it. Outside of work, I usually have a camera or a Rubik’s cube somewhere in my bag. My best solve is seven seconds.",
     link: "See my experience ↗",
   },
 
   parks: {
     day: {
-      name: "Dolores Park", city: "San Francisco", region: "CA", short: "SF",
+      name: "Dolores Park",
+      city: "San Francisco",
+      region: "CA",
+      short: "SF",
       image: "/parks/day.webp",
       alt: "The hillside lawn and palms of Dolores Park overlooking the San Francisco skyline.",
     },
     night: {
-      name: "Brooklyn Bridge Park", city: "New York", region: "NY", short: "NYC",
+      name: "Brooklyn Bridge Park",
+      city: "New York",
+      region: "NY",
+      short: "NYC",
       image: "/parks/night.webp",
       alt: "The illuminated Brooklyn Bridge above the East River and Lower Manhattan at night.",
     },
   },
 
   jobs: [
-    { company: "Intuit", role: "Software Engineering Intern", location: "New York, NY", start: "2026-06", dates: "Jun–Sep 2026",
-      result: "Worked across five or more services on the automated sales tax migration, enabling monetization for about 90,000 customers." },
-    { company: "Notability", role: "Web Engineering Co-op", location: "San Francisco, CA", start: "2026-01", dates: "Jan–May 2026",
-      result: "Built WebSocket presence and live cursors for collaborative notes, with presence used by about 24,000 monthly users." },
-    { company: "Travelers", role: "Software Engineering Intern", location: "Hartford, CT", start: "2025-06", dates: "Jun–Aug 2025",
-      result: "Built a test-authoring tool that reduced test creation time from three days to three hours." },
-    { company: "CarGurus", role: "Frontend Co-op", location: "Boston, MA", start: "2025-01", dates: "Jan–May 2025",
-      result: "Shipped a buyer interstitial projected to generate about 8,800 additional leads annually." },
+    {
+      company: "Intuit",
+      role: "Software Engineering Intern",
+      location: "New York, NY",
+      start: "2026-06",
+      dates: "Jun–Sep 2026",
+      result:
+        "Worked across five or more services on the automated sales tax migration, enabling monetization for about 90,000 customers.",
+    },
+    {
+      company: "Notability",
+      role: "Web Engineering Co-op",
+      location: "San Francisco, CA",
+      start: "2026-01",
+      dates: "Jan–May 2026",
+      result:
+        "Built WebSocket presence and live cursors for collaborative notes, with presence used by about 24,000 monthly users.",
+    },
+    {
+      company: "Travelers",
+      role: "Software Engineering Intern",
+      location: "Hartford, CT",
+      start: "2025-06",
+      dates: "Jun–Aug 2025",
+      result: "Built a test-authoring tool that reduced test creation time from three days to three hours.",
+    },
+    {
+      company: "CarGurus",
+      role: "Frontend Co-op",
+      location: "Boston, MA",
+      start: "2025-01",
+      dates: "Jan–May 2025",
+      result: "Shipped a buyer interstitial projected to generate about 8,800 additional leads annually.",
+    },
   ] satisfies Job[] as Job[],
 
-  projects: [ // PLACEHOLDER: replace with real projects
-    { title: placeholder("Project name"), date: placeholder("Season Year"), role: placeholder("Role"),
-      stack: [placeholder("Stack")], description: placeholder("One or two sentences on what you built and why it mattered."), url: null },
-    { title: placeholder("Project name"), date: placeholder("Season Year"), role: placeholder("Role"),
-      stack: [placeholder("Stack")], description: placeholder("One or two sentences on what you built and why it mattered."), url: null },
+  projects: [
+    // PLACEHOLDER: replace with real projects
+    {
+      title: placeholder("Project name"),
+      date: placeholder("Season Year"),
+      role: placeholder("Role"),
+      stack: [placeholder("Stack")],
+      description: placeholder("One or two sentences on what you built and why it mattered."),
+      url: null,
+    },
+    {
+      title: placeholder("Project name"),
+      date: placeholder("Season Year"),
+      role: placeholder("Role"),
+      stack: [placeholder("Stack")],
+      description: placeholder("One or two sentences on what you built and why it mattered."),
+      url: null,
+    },
   ] as Project[],
 
   // PLACEHOLDER: photos for the camera contact sheet and lightbox (files in public/photos/).
@@ -102,7 +144,7 @@ export const site = {
 
   books: {
     current: null as { title: string; author: string } | null, // PLACEHOLDER: current book
-    shelf: [] as { title: string; author: string }[],          // PLACEHOLDER: short shelf
+    shelf: [] as { title: string; author: string }[], // PLACEHOLDER: short shelf
   },
 
   films: [] as { title: string; year: string }[], // PLACEHOLDER: favorite films

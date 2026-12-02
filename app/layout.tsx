@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+
+import { NavigationSync } from "@/components/navigation/NavigationSync";
 import { site } from "@/content/site";
-import { NavigationSync } from "@/components/NavigationSync";
 import "./globals.css";
 
 const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -16,8 +17,15 @@ export const metadata: Metadata = {
 const cityScript = `try{var c=sessionStorage.getItem("city");if(c!=="day"&&c!=="night")c=matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";document.documentElement.dataset.city=c}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-    <head><script dangerouslySetInnerHTML={{ __html: cityScript }} /></head>
-    <body><NavigationSync />{children}</body>
-  </html>;
+  return (
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: cityScript }} />
+      </head>
+      <body>
+        <NavigationSync />
+        {children}
+      </body>
+    </html>
+  );
 }

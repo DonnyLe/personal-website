@@ -1,7 +1,8 @@
 "use client";
 
 import { create } from "zustand";
-import { type City, type ParkView, type View, fallbackOf, isParkView, resolveBuilt } from "./views";
+
+import { type City, fallbackOf, isParkView, type ParkView, resolveBuilt, type View } from "@/lib/views";
 
 /**
  * The single view-state machine.
@@ -135,11 +136,13 @@ export const useNavigation = create<Navigation>((set, get) => ({
 
   setCity(city) {
     document.documentElement.dataset.city = city;
-    try { sessionStorage.setItem("city", city); } catch {}
+    try {
+      sessionStorage.setItem("city", city);
+    } catch {}
     set({ city });
   },
 
   toggleSound() {
-    set(state => ({ sound: !state.sound }));
+    set((state) => ({ sound: !state.sound }));
   },
 }));
