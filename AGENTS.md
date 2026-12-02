@@ -1,8 +1,8 @@
 # Donny Le — portfolio
 
-A Next.js 15 (App Router) + React 19 + TypeScript site: a cel-shaded 3D park scene built with React Three Fiber, and a
-plain 2D `/work` page for recruiters. Node 22 is required (`nvm use`). Check docs for the installed versions before
-relying on remembered APIs; Next, R3F and drei all change between majors.
+A Next.js 15 (App Router) + React 19 + TypeScript site: an illustrated watercolor park scene with 3D blanket objects
+built with React Three Fiber, and a plain 2D `/work` page for recruiters. Node 22 is required (`nvm use`). Check docs
+for the installed versions before relying on remembered APIs; Next, R3F and drei all change between majors.
 
 The site is built in seven review-gated phases. Build only the phase you were asked for.
 
@@ -67,8 +67,8 @@ blocks you, move the code to the right layer instead of disabling the rule.
 - Per-frame work goes in `useFrame` and mutates refs. Don't set React state every frame. Share geometries and
   materials, and instance repeated things (grass, people, trees, windows).
 - Cap DPR at 1.5. Dispose of anything you create outside JSX.
-- Art direction: soft painterly cel shading, strong blue haze with distance, warm sun with cool teal shadows. Assets and
-  shaders are original.
+- Art direction: watercolor illustration. Park scenes are layered paintings brought to life with ambient motion and
+  parallax; interactive objects are 3D with a watercolor shader so they sit inside the paintings.
 - Respect `prefers-reduced-motion`: crossfade instead of moving the camera, and stop decorative motion.
 
 ## Content

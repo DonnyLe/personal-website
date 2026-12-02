@@ -152,6 +152,129 @@ kbd {
   z-index: -1;
   background: var(--park-wash);
 }
+/* Live 3D park, fading in over the static photo. */
+.live-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.live-scene[data-ready] {
+  opacity: 1;
+}
+:root[data-city="night"] .live-scene {
+  opacity: 0;
+}
+.live-scene canvas {
+  display: block;
+}
+
+/* Aperture loader. */
+.aperture {
+  --blade: #191d1e;
+  --blade-alt: #22282a;
+  --blade-edge: #3a4244;
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  color: #eceae2;
+  transition: opacity 0.35s ease;
+}
+.aperture-blades {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.blade {
+  fill: var(--blade);
+  stroke: var(--blade-edge);
+  stroke-width: 0.35;
+}
+.blade-alt {
+  fill: var(--blade-alt);
+}
+.aperture-readout {
+  position: absolute;
+  left: 50%;
+  bottom: max(2.2rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  transition: opacity 0.3s ease;
+}
+.aperture-fstop {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.aperture-meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+.aperture-skip {
+  position: absolute;
+  right: var(--edge);
+  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  transition: opacity 0.3s ease;
+}
+.loader-link {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.aperture[data-leaving] .aperture-readout,
+.aperture[data-leaving] .aperture-skip {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aperture[data-leaving] {
+    opacity: 0;
+  }
+}
+
+/* Scroll cue with a pulsing shutter. */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: white;
+  text-shadow: 0 1px 4px rgb(10 20 14 / 55%);
+}
+.shutter-icon {
+  filter: drop-shadow(0 1px 3px rgb(10 20 14 / 45%));
+  animation: shutter-pulse 2.4s ease-in-out infinite;
+}
+@keyframes shutter-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(0.88);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shutter-icon {
+    animation: none;
+  }
+}
+
 .park-header {
   position: absolute;
   top: max(1.65rem, env(safe-area-inset-top));
@@ -541,6 +664,13 @@ kbd {
 }
 
 @media (max-width: 680px) {
+  .scroll-cue {
+    bottom: 3.6rem;
+  }
+  .aperture-skip {
+    left: var(--edge);
+    right: auto;
+  }
   .park-header {
     top: 1.35rem;
   }
